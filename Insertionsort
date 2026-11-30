@@ -1,0 +1,22 @@
+use std::fmt::Debug;
+
+pub fn insertionsort<T>(arr: &mut [T])
+where
+    T: Ord + Debug,
+{
+    println!("Original: {:?}", arr);
+    for i in 1..arr.len() {
+        let mut j = i;
+        while j > 0 && arr[j - 1] > arr[j] {
+            arr.swap(j - 1, j);
+            j -= 1;
+        }
+        println!("{:?}", arr);
+    }
+}
+
+fn main() {
+    let mut nums: [i32; 5] = [16, 48, 32, 2, 21];
+    insertionsort(&mut nums);
+    println!("Sorted: {:?}", nums);
+}
