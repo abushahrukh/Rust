@@ -6,14 +6,14 @@ where
 {
     println!("Original: {:?}", arr);
     for i in 0..arr.len() {
-        // Find the index of the smallest element in arr[i..]
+        
         let mut min_idx = i;
         for j in (i + 1)..arr.len() {
             if arr[j] < arr[min_idx] {
                 min_idx = j;
             }
         }
-        // Swap only if a smaller element was actually found
+        
         if min_idx != i {
             arr.swap(i, min_idx);
         }
